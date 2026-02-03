@@ -1,0 +1,259 @@
+
+Setting environment for using XAMPP for Windows.
+student@L405-PC01 d:\xampp8.2
+# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 10
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| laravel            |
+| mysql              |
+| performance_schema |
+| phpmyadmin         |
+| test               |
+| wordpress          |
++--------------------+
+7 rows in set (0.000 sec)
+
+MariaDB [(none)]> CREATE DATABASE DBMS_LAB_1;
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [(none)]> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| dbms_lab_1         |
+| information_schema |
+| laravel            |
+| mysql              |
+| performance_schema |
+| phpmyadmin         |
+| test               |
+| wordpress          |
++--------------------+
+8 rows in set (0.000 sec)
+
+MariaDB [(none)]> USE DBMS_LAB_1;
+Database changed
+MariaDB [DBMS_LAB_1]> CREATE TABLE Lab_grdes( student_id CHAR(4),
+    -> name VARCHAR(30),
+    -> major CHAR(3),
+    -> section CHAR(1),
+    -> days_present INT,
+    -> project_marks DOUBLE ,
+    -> cgpa DECIMAL(3,2),
+    -> submission_date DATE);
+Query OK, 0 rows affected (0.007 sec)
+
+MariaDB [DBMS_LAB_1]> SHOW TABLES;
++----------------------+
+| Tables_in_dbms_lab_1 |
++----------------------+
+| lab_grdes            |
++----------------------+
+1 row in set (0.000 sec)
+
+MariaDB [DBMS_LAB_1]> DESCRIBE Lab_grdes;
++-----------------+--------------+------+-----+---------+-------+
+| Field           | Type         | Null | Key | Default | Extra |
++-----------------+--------------+------+-----+---------+-------+
+| student_id      | char(4)      | YES  |     | NULL    |       |
+| name            | varchar(30)  | YES  |     | NULL    |       |
+| major           | char(3)      | YES  |     | NULL    |       |
+| section         | char(1)      | YES  |     | NULL    |       |
+| days_present    | int(11)      | YES  |     | NULL    |       |
+| project_marks   | double       | YES  |     | NULL    |       |
+| cgpa            | decimal(3,2) | YES  |     | NULL    |       |
+| submission_date | date         | YES  |     | NULL    |       |
++-----------------+--------------+------+-----+---------+-------+
+8 rows in set (0.015 sec)
+
+MariaDB [DBMS_LAB_1]> INSERT INTO Lab_grades VALUES('s001','sdt','cs','1',10,18.5,
+    -> 3.91,'2026-02-02');
+ERROR 1146 (42S02): Table 'dbms_lab_1.lab_grades' doesn't exist
+MariaDB [DBMS_LAB_1]>  INSERT INTO Lab_grades VALUES('s001','sdt','cs','1',10,18.5,
+    -> sdg
+    -> );
+ERROR 1146 (42S02): Table 'dbms_lab_1.lab_grades' doesn't exist
+MariaDB [DBMS_LAB_1]> INSERT INTO Lab_grdes ('s01','sdt','cs','1',10,18.5,3.94,'2026-02
+    '> );
+    '> );
+    '>
+    '>
+    '> '2026-02-02');
+    '> clear
+    '> '2026=02'
+    '> ;
+    '> ;
+    '> ;
+    '> Bye
+
+student@L405-PC01 d:\xampp8.2
+# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 11
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> USE DBMS_LAB_1;
+Database changed
+MariaDB [DBMS_LAB_1]> DESCRIBE DBMS_LAB_1;
+ERROR 1146 (42S02): Table 'dbms_lab_1.dbms_lab_1' doesn't exist
+MariaDB [DBMS_LAB_1]> DECRIBE Lab_grdes;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DECRIBE Lab_grdes' at line 1
+MariaDB [DBMS_LAB_1]> decribe lab_grdes;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'decribe lab_grdes' at line 1
+MariaDB [DBMS_LAB_1]> describe lab_grdes;
++-----------------+--------------+------+-----+---------+-------+
+| Field           | Type         | Null | Key | Default | Extra |
++-----------------+--------------+------+-----+---------+-------+
+| student_id      | char(4)      | YES  |     | NULL    |       |
+| name            | varchar(30)  | YES  |     | NULL    |       |
+| major           | char(3)      | YES  |     | NULL    |       |
+| section         | char(1)      | YES  |     | NULL    |       |
+| days_present    | int(11)      | YES  |     | NULL    |       |
+| project_marks   | double       | YES  |     | NULL    |       |
+| cgpa            | decimal(3,2) | YES  |     | NULL    |       |
+| submission_date | date         | YES  |     | NULL    |       |
++-----------------+--------------+------+-----+---------+-------+
+8 rows in set (0.014 sec)
+
+MariaDB [DBMS_LAB_1]> insert into lab_grdes('s01','sdt','cs','1',10,
+    -> 18.5,3.94,'2026-02-02');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ''s01','sdt','cs','1',10,
+18.5,3.94,'2026-02-02')' at line 1
+MariaDB [DBMS_LAB_1]> insert into lab_grdes values('s01','sdt','cs','1',10,18.5,
+    -> 3.94,'2026-02-02');
+Query OK, 1 row affected (0.027 sec)
+
+MariaDB [DBMS_LAB_1]> select * from lab_grdes;
++------------+------+-------+---------+--------------+---------------+------+-----------------+
+| student_id | name | major | section | days_present | project_marks | cgpa | submission_date |
++------------+------+-------+---------+--------------+---------------+------+-----------------+
+| s01        | sdt  | cs    | 1       |           10 |          18.5 | 3.94 | 2026-02-02      |
++------------+------+-------+---------+--------------+---------------+------+-----------------+
+1 row in set (0.000 sec)
+
+MariaDB [DBMS_LAB_1]> select student_id,name from Lab_grdes;
++------------+------+
+| student_id | name |
++------------+------+
+| s01        | sdt  |
++------------+------+
+1 row in set (0.000 sec)
+
+MariaDB [DBMS_LAB_1]> SHOW TABLES;
++----------------------+
+| Tables_in_dbms_lab_1 |
++----------------------+
+| lab_grdes            |
++----------------------+
+1 row in set (0.000 sec)
+
+MariaDB [DBMS_LAB_1]> insert into lab_grdes values('s019','naima','cse','2',12,20,3.7,'2018-08-15');
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [DBMS_LAB_1]> select * from lab_grdes;
++------------+-------+-------+---------+--------------+---------------+------+-----------------+
+| student_id | name  | major | section | days_present | project_marks | cgpa | submission_date |
++------------+-------+-------+---------+--------------+---------------+------+-----------------+
+| s01        | sdt   | cs    | 1       |           10 |          18.5 | 3.94 | 2026-02-02      |
+| s019       | naima | cse   | 2       |           12 |            20 | 3.70 | 2018-08-15      |
++------------+-------+-------+---------+--------------+---------------+------+-----------------+
+2 rows in set (0.000 sec)
+
+MariaDB [DBMS_LAB_1]> insert into lab_grdes values ('s02','nafis','cse','1',12,20,3.86,'2018-08-15'),
+    -> ('s03','tasneem','cs','1',8,18,3.57,'2018-09-18');
+Query OK, 2 rows affected (0.004 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+MariaDB [DBMS_LAB_1]> select * from lab_grdes;
++------------+---------+-------+---------+--------------+---------------+------+-----------------+
+| student_id | name    | major | section | days_present | project_marks | cgpa | submission_date |
++------------+---------+-------+---------+--------------+---------------+------+-----------------+
+| s01        | sdt     | cs    | 1       |           10 |          18.5 | 3.94 | 2026-02-02      |
+| s019       | naima   | cse   | 2       |           12 |            20 | 3.70 | 2018-08-15      |
+| s02        | nafis   | cse   | 1       |           12 |            20 | 3.86 | 2018-08-15      |
+| s03        | tasneem | cs    | 1       |            8 |            18 | 3.57 | 2018-09-18      |
++------------+---------+-------+---------+--------------+---------------+------+-----------------+
+4 rows in set (0.000 sec)
+
+MariaDB [DBMS_LAB_1]> insert into lab_grdes values('s04','nahid','ece','2',7,16.5,3.25,'2018-08-20'),
+    -> ('s05','arafat','cs','2',11,20,4.0,'2018-09-13),
+    '> ('s06','tasneem','cse','1',12,17.5,3.7,'2018-08-15');
+    '> Bye
+
+student@L405-PC01 d:\xampp8.2
+# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 12
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use dbms_lab_1;
+Database changed
+MariaDB [dbms_lab_1]> show tables;
++----------------------+
+| Tables_in_dbms_lab_1 |
++----------------------+
+| lab_grdes            |
++----------------------+
+1 row in set (0.000 sec)
+
+MariaDB [dbms_lab_1]> insert into lab_grdes values ('s04','nahid','ece','2',7,16.5,3.25,'2018-08-20');
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [dbms_lab_1]> insert into lab_grdes values('s05','arafat','cs','2',11,20,4.0,'2018-09-13');
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [dbms_lab_1]> insert into lab_grded values('s06','tasneem','cse','1',12,17.5,3.7,'2018-08-015');
+ERROR 1146 (42S02): Table 'dbms_lab_1.lab_grded' doesn't exist
+MariaDB [dbms_lab_1]> insert into lab_grdes values('s06','tasneem','cse','1',12,17.5,3.7,'2018-08-15');
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [dbms_lab_1]> insert into lab_grdes values('s07','muhtadi','ece','1',10,19,3.67,'2018-09-16'),
+    -> ('farhana','cse','2',6,15,2.67,'2018-08-16');
+ERROR 1136 (21S01): Column count doesn't match value count at row 2
+MariaDB [dbms_lab_1]> insert into lab_grades values('s07','muhtadi','ece','1',10,19,3.67,'2018-09-16'),
+    -> ('s08','farhana','cse','2',6,,15,2.67,'2018-08-16');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '15,2.67,'2018-08-16')' at line 2
+MariaDB [dbms_lab_1]> insert into lab_grdes values ('s07','muhtadi','ece','1',10,19,3.67,'2018-09-16');
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [dbms_lab_1]> insert into lab_grdes values('s08','farhana','cse','2',6,15,2.67,'2018-08-16');
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [dbms_lab_1]> select * from lab_grdes;
++------------+---------+-------+---------+--------------+---------------+------+-----------------+
+| student_id | name    | major | section | days_present | project_marks | cgpa | submission_date |
++------------+---------+-------+---------+--------------+---------------+------+-----------------+
+| s01        | sdt     | cs    | 1       |           10 |          18.5 | 3.94 | 2026-02-02      |
+| s019       | naima   | cse   | 2       |           12 |            20 | 3.70 | 2018-08-15      |
+| s02        | nafis   | cse   | 1       |           12 |            20 | 3.86 | 2018-08-15      |
+| s03        | tasneem | cs    | 1       |            8 |            18 | 3.57 | 2018-09-18      |
+| s04        | nahid   | ece   | 2       |            7 |          16.5 | 3.25 | 2018-08-20      |
+| s05        | arafat  | cs    | 2       |           11 |            20 | 4.00 | 2018-09-13      |
+| s06        | tasneem | cse   | 1       |           12 |          17.5 | 3.70 | 2018-08-15      |
+| s07        | muhtadi | ece   | 1       |           10 |            19 | 3.67 | 2018-09-16      |
+| s08        | farhana | cse   | 2       |            6 |            15 | 2.67 | 2018-08-16      |
++------------+---------+-------+---------+--------------+---------------+------+-----------------+
+9 rows in set (0.000 sec)
+
