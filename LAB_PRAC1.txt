@@ -1,0 +1,92 @@
+
+Setting environment for using XAMPP for Windows.
+ASUS@LAPTOP-H9G4LNLN c:\xampp
+# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 8
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| phpmyadmin         |
+| test               |
++--------------------+
+5 rows in set (0.001 sec)
+
+MariaDB [(none)]> CREATE DATABASE BOOK_STORE;
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [(none)]> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| book_store         |
+| information_schema |
+| mysql              |
+| performance_schema |
+| phpmyadmin         |
+| test               |
++--------------------+
+6 rows in set (0.001 sec)
+
+MariaDB [(none)]> USE BOOK_STORE;
+Database changed
+MariaDB [BOOK_STORE]> CREATE TABLE LIBRARY( BOOK_ID CHAR(3),
+    -> TITLE VARCHAR(50),
+    -> AUTHOR VARCHAR(50),
+    -> PUBLISHED INT);
+Query OK, 0 rows affected (0.005 sec)
+
+MariaDB [BOOK_STORE]> SHOW TABLES;
++----------------------+
+| Tables_in_book_store |
++----------------------+
+| library              |
++----------------------+
+1 row in set (0.000 sec)
+
+MariaDB [BOOK_STORE]> INSERT INTO BOOK_STORE VALUES ( '001','MARTIAN CHRONICLES','RAY BRADBERY',2007);
+ERROR 1146 (42S02): Table 'book_store.book_store' doesn't exist
+MariaDB [BOOK_STORE]> INSERT INTO LIBRARY VALUES ( '001','MARTIAN CHRONICLES','RAY BRADBERY',2007);
+Query OK, 1 row affected (0.003 sec)
+
+MariaDB [BOOK_STORE]> SELECT * FROM LIBRARY;
++---------+--------------------+--------------+-----------+
+| BOOK_ID | TITLE              | AUTHOR       | PUBLISHED |
++---------+--------------------+--------------+-----------+
+| 001     | MARTIAN CHRONICLES | RAY BRADBERY |      2007 |
++---------+--------------------+--------------+-----------+
+1 row in set (0.000 sec)
+
+MariaDB [BOOK_STORE]> INSERT INTO LIBRARY VALUES ('002','FOXTROT IN KANDAHAR','DUAN EVANS',2010),
+    -> ('003','TINTIN','HARJEE',1929),
+    -> ('004','PRESIDENT IS  MISSIMG','BILL CLINTON',2006),
+    -> ('005','FOUNDATION','ISAAC ASIMOV',1988),
+    -> ('006','CHANDER PAHAR','BIVUTI BHUSON BONDOPADDHYA',1944);
+Query OK, 5 rows affected (0.002 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+MariaDB [BOOK_STORE]> SELECT * FROM LIBRARY;
++---------+-----------------------+----------------------------+-----------+
+| BOOK_ID | TITLE                 | AUTHOR                     | PUBLISHED |
++---------+-----------------------+----------------------------+-----------+
+| 001     | MARTIAN CHRONICLES    | RAY BRADBERY               |      2007 |
+| 002     | FOXTROT IN KANDAHAR   | DUAN EVANS                 |      2010 |
+| 003     | TINTIN                | HARJEE                     |      1929 |
+| 004     | PRESIDENT IS  MISSIMG | BILL CLINTON               |      2006 |
+| 005     | FOUNDATION            | ISAAC ASIMOV               |      1988 |
+| 006     | CHANDER PAHAR         | BIVUTI BHUSON BONDOPADDHYA |      1944 |
++---------+-----------------------+----------------------------+-----------+
+6 rows in set (0.000 sec)
+
+MariaDB [BOOK_STORE]> https://github.com/ShafiilSadat013/DBMS_LAB
